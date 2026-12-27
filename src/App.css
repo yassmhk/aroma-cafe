@@ -216,12 +216,32 @@ img {
   position: absolute;
   top: -8px;
   right: -20px;
+  white-space: nowrap;
   background: var(--accent-color);
   color: white;
   font-size: 0.7rem;
   padding: 2px 6px;
   border-radius: 8px;
   font-weight: 600;
+}
+
+/* Al lado del nombre, sin taparlo, donde el menú deja sitio */
+@media (max-width: 768px), (min-width: 1201px) {
+  .logo .logo-badge {
+    top: 0;
+    right: auto;
+    left: calc(100% + 6px);
+  }
+}
+
+@media (max-width: 360px) {
+  .logo {
+    gap: 0.5rem;
+  }
+
+  .header .logo h2 {
+    font-size: 1.2rem;
+  }
 }
 
 .nav {
@@ -853,7 +873,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: auto;
 }
 
@@ -872,10 +893,11 @@ img {
   background: var(--gradient-warm);
   color: white;
   border: none;
-  padding: 0.8rem 1.5rem;
+  padding: 0.8rem 1rem;
   border-radius: 15px;
   font-weight: 700;
   font-size: 0.95rem;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.3s ease;
   flex-grow: 1;
@@ -2096,6 +2118,11 @@ img {
     padding: 0 1rem;
   }
 
+  .logo h2 {
+    font-size: 1.4rem;
+    white-space: nowrap;
+  }
+
   /* Hero optimizations for mobile */
   .hero {
     min-height: 100vh;
@@ -2172,10 +2199,17 @@ img {
     font-size: 1rem;
   }
 
+  /* Sobre la foto: si van en el flujo, se salen del contenedor y tapan el título */
   .badge-1, .badge-2, .badge-3 {
-    position: static;
-    margin: 0.5rem 0;
-    transform: none;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .badge-1, .badge-3 {
+    right: -4%;
+  }
+
+  .badge-2 {
+    left: -4%;
   }
 
   .hero-subtitle {
